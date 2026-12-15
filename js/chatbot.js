@@ -21,14 +21,14 @@
   const localReply = q => {
     const t = q.toLowerCase();
     const hit = KB.find(([re]) => re.test(t));
-    return hit ? hit[1] : 'Buena pregunta. Para darte una respuesta precisa, te recomiendo escribir a nuestra nutricionista por WhatsApp al 964 856 778. También puedo contarte sobre servicios, sedes o citas.';
+    return hit ? hit[1] : 'Solo puedo ayudarte con la información de esta web: servicios, sedes, citas, recetas, calculadoras, plan alimenticio y blog de Nutrihouse. Para otras consultas escríbenos por WhatsApp al 964 856 778.';
   };
 
   const css = document.createElement('style');
   css.textContent = `
-  #nbot-btn{position:fixed;right:18px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:41;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;background:var(--pk);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+  #nbot-btn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:41;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;background:var(--pk);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
   #nbot-btn:hover{transform:scale(1.05)}
-  #nbot{position:fixed;right:18px;bottom:calc(156px + env(safe-area-inset-bottom,0px));z-index:42;width:min(370px,calc(100vw - 24px));height:min(520px,calc(100vh - 190px));background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;font-family:Poppins,system-ui,sans-serif}
+  #nbot{position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:42;width:min(370px,calc(100vw - 24px));height:min(540px,calc(100vh - 120px));background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;font-family:Poppins,system-ui,sans-serif}
   #nbot.open{display:flex}
   #nbot header{position:static;display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--pk);color:#fff;border:0}
   #nbot header img{width:34px;height:34px;border-radius:50%;background:#fff}
