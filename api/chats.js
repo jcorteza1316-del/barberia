@@ -4,6 +4,7 @@ import { list, get, del } from '@vercel/blob';
 import { timingSafeEqual } from 'node:crypto';
 
 const SID = /^[a-zA-Z0-9-]{8,64}$/;
+const FILE = /^chat-files\/[a-zA-Z0-9-]{8,64}\/\d{1,4}\.pdf$/;
 
 const authorized = req => {
   const pass = process.env.ADMIN_PASSWORD || '';
@@ -28,8 +29,22 @@ export default async function handler(req, res) {
   if (id && !SID.test(id)) return res.status(400).json({ error: 'Id inválido' });
 
   try {
+    // Descargar un PDF adjunto: /api/chats?file=chat-files/<id>/<n>.pdf
+    const file = typeof req.query.file === 'string' ? req.query.file : '';
+    if (file) {
+      if (req.method !== 'GET' || !FILE.test(file)) return res.status(400).json({ error: 'Archivo inválido' });
+      const r = await get(file, { access: 'private', useCache: false });
+      if (!r || r.statusCode !== 200) return res.status(404).json({ error: 'PDF no encontrado' });
+      const buf = Buffer.from(await new Response(r.stream).arrayBuffer());
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Length', buf.length);
+      return res.status(200).send(buf);
+    }
+
     if (req.method === 'DELETE' && id) {
-      await del(`chats/${id}.json`);
+      // Borra la conversación y sus PDF adjuntos
+      const files = await list({ prefix: `chat-files/${id}/` });
+      await del([`chats/${id}.json`, ...files.blobs.map(b => b.pathname)]);
       return res.status(200).json({ ok: true });
     }
     if (req.method !== 'GET') return res.status(405).json({ error: 'Método no permitido' });

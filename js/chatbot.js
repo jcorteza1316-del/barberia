@@ -249,13 +249,17 @@
   const SID = newId(); // una conversación por visita/pestaña
   const transcript = [];
   const startedAt = new Date().toISOString();
-  const saveLog = () => {
+  // upload (opcional): { index, data } — el PDF original se guarda una sola vez junto a su mensaje
+  const saveLog = upload => {
     fetch('/api/log', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sid: SID, startedAt, messages: transcript }),
-      keepalive: true,
-    }).catch(() => {});
+      body: JSON.stringify({ sid: SID, startedAt, messages: transcript, upload }),
+      keepalive: !upload, // keepalive no admite cuerpos grandes
+    })
+      .then(r => (upload && r.ok ? r.json() : null))
+      .then(j => { if (j && j.filePath && transcript[upload.index]) transcript[upload.index].filePath = j.filePath; })
+      .catch(() => {});
   };
 
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -302,7 +306,12 @@
     add(text, 'nb-u', file && file.name);
 
     const payload = history.slice(-12).concat({ role: 'user', content: text });
-    transcript.push({ role: 'user', text, file: file && file.name, fileText: file && file.text.slice(0, 3000), at: new Date().toISOString() });
+    const userIndex = transcript.length;
+    transcript.push({
+      role: 'user', text, at: new Date().toISOString(),
+      file: file && file.name, fileText: file && file.text.slice(0, 3000),
+      filePath: file ? `chat-files/${SID}/${userIndex}.pdf` : undefined, // misma ruta que usa /api/log
+    });
     history.push({ role: 'user', content: file ? `[Adjunté el PDF "${file.name}". Contenido:\n${file.text.slice(0, 3000)}]\n${text}` : text });
 
     const typing = add(file ? 'Leyendo tu PDF…' : 'Escribiendo…', 'nb-b nb-t');
@@ -326,7 +335,7 @@
     add(reply, 'nb-b');
     history.push({ role: 'assistant', content: reply });
     transcript.push({ role: 'assistant', text: reply, mode, at: new Date().toISOString() });
-    saveLog();
+    saveLog(file ? { index: userIndex, data: file.data } : undefined);
     busy = false;
   }
 

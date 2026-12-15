@@ -37,7 +37,9 @@
       .m small { display: block; opacity: .65; font-size: .7rem; margin-top: 4px; }
       .u { margin-left: auto; background: var(--pk); color: #fff; border-bottom-right-radius: 4px; }
       .a { background: var(--bg2); border: 1px solid var(--bd); border-bottom-left-radius: 4px; }
-      .file { background: rgba(255,255,255,.2); border-radius: 8px; padding: 4px 8px; font-size: .8rem; margin-bottom: 6px; }
+      .file { background: rgba(255,255,255,.2); border-radius: 8px; padding: 4px 8px; font-size: .8rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .file button { background: #fff; color: var(--pk); padding: 3px 10px; font-size: .75rem; }
+      .file em { font-size: .7rem; opacity: .8; }
       details.ft { font-size: .78rem; margin-top: 6px; }
       .empty { padding: 30px; text-align: center; color: var(--mu); }
       .stats { color: #fff; font-size: .85rem; opacity: .9; }
@@ -125,15 +127,31 @@
           <button type="button" class="o" id="del">Eliminar</button></div>
           ${c.messages.map(m => `
             <div class="m ${m.role === 'user' ? 'u' : 'a'}">
-              ${m.file ? `<div class="file">📄 ${esc(m.file)}</div>` : ''}${esc(m.text)}
+              ${m.file ? `<div class="file">📄 ${esc(m.file)} ${m.filePath ? `<button type="button" class="dlpdf" data-path="${esc(m.filePath)}" data-name="${esc(m.file)}">Descargar PDF</button>` : '<em>(archivo no guardado: enviado antes de activar la descarga)</em>'}</div>` : ''}${esc(m.text)}
               ${m.fileText ? `<details class="ft"><summary>Contenido del PDF</summary>${esc(m.fileText)}</details>` : ''}
               <small>${m.role === 'user' ? 'Visitante' : 'Nutri' + (m.mode === 'ia' ? ' (IA)' : m.mode === 'local' ? ' (respuesta local)' : '')} · ${fmt(m.at)}</small>
             </div>`).join('')}`;
+        $('#view').querySelectorAll('.dlpdf').forEach(b => (b.onclick = () => downloadPdf(b)));
         $('#del').onclick = async () => {
           if (!confirm('¿Eliminar esta conversación? No se puede deshacer.')) return;
           try { await api('?id=' + encodeURIComponent(id), { method: 'DELETE' }); await loadAll();
             $('#view').innerHTML = '<div class="empty">Conversación eliminada</div>'; } catch (e) { alert(e.message); }
         };
+      }
+
+      async function downloadPdf(btn) {
+        const old = btn.textContent;
+        btn.textContent = 'Descargando…'; btn.disabled = true;
+        try {
+          const r = await fetch('/api/chats?file=' + encodeURIComponent(btn.dataset.path), { headers: { 'x-admin-key': KEY } });
+          if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'Error ' + r.status);
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(await r.blob());
+          a.download = /.pdf$/i.test(btn.dataset.name) ? btn.dataset.name : btn.dataset.name + '.pdf';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        } catch (e) { alert('No se pudo descargar: ' + e.message); }
+        btn.textContent = old; btn.disabled = false;
       }
 
       function download(name, text, type) {
