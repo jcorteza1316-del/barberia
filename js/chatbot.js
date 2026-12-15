@@ -5,8 +5,8 @@
   const MAX_PDF = 2 * 1024 * 1024; // 2 MB
   const KB = [
     [/hola|buen(os|as)|hey|saludo/, '¡Hola! 👋 Soy Nutri, el asistente de Nutrihouse. Puedo contarte sobre nuestros servicios, sedes, cómo pedir cita o darte tips de alimentación. También puedes adjuntarme con 📎 el PDF de tus resultados de la calculadora.'],
-    [/cita|reserv|agend|consulta|turno/, 'Para pedir tu cita escríbenos por WhatsApp al 964 856 778 o usa el formulario de "Consultas y citas". Atendemos presencial, virtual y a domicilio.'],
     [/precio|costo|cu[aá]nto|tarifa|paquete/, 'Los precios dependen del servicio y del paquete. Escríbenos por WhatsApp al 964 856 778 y te enviamos la información actualizada.'],
+    [/cita|reserv|agend|consulta|turno/, 'Para pedir tu cita escríbenos por WhatsApp al 964 856 778 o usa el formulario de "Consultas y citas". Atendemos presencial, virtual y a domicilio.'],
     [/horario|hora|abren|atienden/, 'Coordinamos los horarios contigo según disponibilidad. Escríbenos por WhatsApp al 964 856 778.'],
     [/d[oó]nde|direcci|ubica|sede|local|chiclayo|piura/, 'Tenemos dos sedes:\n• Jacarandas 230, Dpto. 201, Santa Victoria, Chiclayo\n• Av. Las Palmeras Mz. LL Lote 58, Urb. Santa María del Pinar, Piura\nTambién atendemos virtual y a domicilio.'],
     [/virtual|online|zoom|distancia|domicilio/, 'Sí, atendemos de forma virtual desde donde estés y también a domicilio. Pide tu cita por WhatsApp al 964 856 778.'],
