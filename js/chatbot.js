@@ -21,10 +21,92 @@
     [/agua|hidrat/, 'La meta en "Mi seguimiento" es de 8 vasos de agua al día, y puedes activar un recordatorio cada 30, 60 o 90 minutos.'],
     [/gracias|genial|perfecto/, '¡Con gusto! Si quieres un plan hecho para ti, escríbenos por WhatsApp al 964 856 778. 💚'],
   ];
+  /* ---------- Búsqueda en el contenido real de la página (modo sin IA) ---------- */
+  const STOP = new Set('a al algo como con cual cuales de del donde el ella en es esa ese eso esta este esto hay la las lo los me mi mis o para pero por que se si sin sobre su sus te tu tus un una uno y ya quiero saber dime puedes informacion info cuentame explicame acerca tienen tiene hacen cuanto cuanta cuantos cuantas nutrihouse web pagina'.split(' '));
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ\s]/g, ' ');
+  const stem = w => w.length > 4 ? w.replace(/(es|s)$/, '') : w;
+  const tokens = s => norm(s).split(/\s+/).filter(w => w.length > 2 && !STOP.has(w)).map(stem);
+  const clean = el => (el ? el.textContent : '').replace(/\s+/g, ' ').trim();
+  const sectionName = el => {
+    const s = el.closest('section, .hero');
+    const h = s && s.querySelector('h2');
+    return h ? h.textContent.trim() : 'Inicio';
+  };
+
+  let INDEX = null;
+  const buildIndex = () => {
+    const docs = [];
+    const push = (title, body, section, extra = '') => {
+      if (!body && !title) return;
+      docs.push({ title, body, section, tTok: new Set(tokens(title)), tok: new Set(tokens(title + ' ' + body + ' ' + extra)) });
+    };
+    // Títulos de bloque (h2) con el resumen de sus tarjetas
+    document.querySelectorAll('main h2').forEach(h2 => {
+      const cont = h2.parentElement;
+      const cards = [...cont.querySelectorAll(':scope > .grid > .card, :scope .grid > .card')].slice(0, 8);
+      const body = cards.length
+        ? cards.map(c => '• ' + clean(c.querySelector('h3')) + ': ' + clean(c.querySelector('p'))).join('\n')
+        : clean(h2.nextElementSibling && h2.nextElementSibling.tagName === 'P' ? h2.nextElementSibling : null);
+      push(h2.textContent.trim(), body, sectionName(h2));
+    });
+    // Tarjetas, artículos del blog y bloques con h3
+    document.querySelectorAll('main .card, main article').forEach(c => {
+      const h = c.querySelector('h3');
+      if (!h) return;
+      const body = [...c.querySelectorAll('p, li')].map(clean).filter(Boolean).join('\n');
+      push(h.textContent.trim(), body, sectionName(c));
+    });
+    // Hero
+    const hero = document.querySelector('.hero');
+    if (hero) push(clean(hero.querySelector('h1')), [...hero.querySelectorAll('p')].map(clean).filter(t => t.length > 30).join('\n'), 'Inicio');
+    // Recetas (generadas por app.js)
+    document.querySelectorAll('#rl details').forEach(d => {
+      const t = clean(d.querySelector('summary'));
+      const ing = [...d.querySelectorAll('li')].map(clean).join(', ');
+      const ps = d.querySelectorAll('p');
+      push('Receta: ' + t, 'Ingredientes: ' + ing + '\nPreparación: ' + clean(ps[ps.length - 1]), 'Recetas saludables', 'receta preparar cocinar');
+    });
+    // Catálogo de alimentos (generado por app.js)
+    document.querySelectorAll('#ft tr').forEach(tr => {
+      const c = [...tr.children].map(clean);
+      if (c.length === 5) push(c[0], `Por ${(document.querySelector('#fg') || {}).value || 100} g (valores aproximados del catálogo): ${c[1]} kcal · proteína ${c[2]} · carbohidratos ${c[3]} · grasas ${c[4]}`.replace(/(\d)( ·|$)/g, '$1 g$2').replace('kcal g', 'kcal'), 'Catálogo de alimentos', 'calorias kcal proteina carbohidrato grasa macro');
+    });
+    // Galería de comunidad
+    document.querySelectorAll('main figcaption').forEach(f => push(clean(f), 'Foto en la sección "Nutrihouse en la comunidad" del blog.', 'Blog de nutrición', 'comunidad evento'));
+    return docs;
+  };
+
+  const searchPage = q => {
+    if (!INDEX) INDEX = buildIndex();
+    const qt = [...new Set(tokens(q))];
+    if (!qt.length) return null;
+    let best = null;
+    for (const d of INDEX) {
+      let hits = 0, score = 0;
+      for (const w of qt) {
+        const inTitle = d.tTok.has(w), inBody = d.tok.has(w) || [...d.tok].some(x => x.length > 4 && w.length > 4 && (x.startsWith(w) || w.startsWith(x)));
+        if (inTitle) { hits++; score += 3; } else if (inBody) { hits++; score += 1; }
+      }
+      const cover = hits / qt.length;
+      const titleCover = d.tTok.size ? qt.filter(w => d.tTok.has(w)).length / d.tTok.size : 0;
+      score = score * cover + titleCover * 4;
+      if (!best || score > best.score) best = { d, score, cover };
+    }
+    return best && best.cover >= 0.5 && best.score >= 2 ? best : null;
+  };
+  const fmtDoc = ({ d }) => {
+    const body = d.body.length > 1100 ? d.body.slice(0, 1100).replace(/\s\S*$/, '') + '…' : d.body;
+    return `${d.title}\n${body}\n\n(Lo encuentras en la sección "${d.section}" de la web.)`;
+  };
+
   const localReply = q => {
     const t = q.toLowerCase();
+    const found = searchPage(q);
+    if (found && found.score >= 5) return fmtDoc(found); // coincidencia fuerte con la página
     const hit = KB.find(([re]) => re.test(t));
-    return hit ? hit[1] : 'Solo puedo ayudarte con la información de esta web: servicios, sedes, citas, recetas, calculadoras, plan alimenticio y blog de Nutrihouse. Para otras consultas escríbenos por WhatsApp al 964 856 778.';
+    if (hit) return hit[1];
+    if (found) return fmtDoc(found);
+    return 'No encontré eso en la web de Nutrihouse. Puedo ayudarte con: servicios, sedes, citas, recetas, catálogo de alimentos, calculadoras, plan alimenticio, Mi seguimiento y blog. Para otras consultas escríbenos por WhatsApp al 964 856 778.';
   };
 
   /* ---------- Lectura de PDF generados por la web (jsPDF, texto sin comprimir) ---------- */
@@ -139,7 +221,7 @@
       <input type="text" placeholder="Escribe o adjunta tu PDF..." aria-label="Tu mensaje" maxlength="1000" autocomplete="off">
       <button type="submit" aria-label="Enviar">➤</button>
     </form>
-    <div class="nb-f">Orientación general. No reemplaza una consulta con tu nutricionista.</div>`;
+    <div class="nb-f">Orientación general, no reemplaza una consulta. Guardamos esta conversación para mejorar la atención.</div>`;
   document.body.append(btn, box);
 
   const log = box.querySelector('#nbot-log');
@@ -150,6 +232,20 @@
   const history = [];
   let busy = false;
   let pending = null; // { name, data (base64), text }
+
+  /* ---------- Registro de la conversación (se guarda en /api/log) ---------- */
+  const newId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
+  const SID = newId(); // una conversación por visita/pestaña
+  const transcript = [];
+  const startedAt = new Date().toISOString();
+  const saveLog = () => {
+    fetch('/api/log', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sid: SID, startedAt, messages: transcript }),
+      keepalive: true,
+    }).catch(() => {});
+  };
 
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const linkify = s => esc(s)
@@ -195,6 +291,7 @@
     add(text, 'nb-u', file && file.name);
 
     const payload = history.slice(-12).concat({ role: 'user', content: text });
+    transcript.push({ role: 'user', text, file: file && file.name, fileText: file && file.text.slice(0, 3000), at: new Date().toISOString() });
     history.push({ role: 'user', content: file ? `[Adjunté el PDF "${file.name}". Contenido:\n${file.text.slice(0, 3000)}]\n${text}` : text });
 
     const typing = add(file ? 'Leyendo tu PDF…' : 'Escribiendo…', 'nb-b nb-t');
@@ -210,10 +307,13 @@
     } catch (e) {
       reply = null;
     }
+    const mode = reply ? 'ia' : 'local';
     if (!reply) reply = file ? analyzeLocal(file.text) : localReply(text);
     typing.remove();
     add(reply, 'nb-b');
     history.push({ role: 'assistant', content: reply });
+    transcript.push({ role: 'assistant', text: reply, mode, at: new Date().toISOString() });
+    saveLog();
     busy = false;
   }
 

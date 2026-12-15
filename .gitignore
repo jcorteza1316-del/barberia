@@ -4,3 +4,8 @@ _original/
 # Archivos locales
 node_modules/
 .vercel
+
+# Secretos: nunca subir
+.env
+.env.*
+*.key

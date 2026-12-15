@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Nutrihouse · Conversaciones del chatbot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root { --pk: #dc0b54; --bg: #fff; --bg2: #fdf1f5; --tx: #2b1b22; --mu: #6b5760; --bd: #ebd5dd; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 400 15px/1.5 Poppins, system-ui, sans-serif; background: var(--bg2); color: var(--tx); }
+      header { background: var(--pk); color: #fff; padding: 14px 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      header img { width: 36px; height: 36px; border-radius: 50%; background: #fff; }
+      header h1 { font-size: 1.1rem; margin: 0; flex: 1; }
+      button, .btn { font: 600 .85rem Poppins, sans-serif; border: 0; border-radius: 99px; padding: 8px 16px; cursor: pointer; background: var(--pk); color: #fff; }
+      button.o { background: #fff; color: var(--pk); border: 1px solid var(--pk); }
+      header button { background: #fff; color: var(--pk); }
+      main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+      #login { max-width: 360px; margin: 80px auto; background: #fff; padding: 28px; border-radius: 16px; border: 1px solid var(--bd); text-align: center; }
+      #login input { width: 100%; padding: 10px 14px; border: 1px solid var(--bd); border-radius: 99px; font: inherit; margin: 12px 0; }
+      .err { color: var(--pk); font-size: .85rem; min-height: 1.2em; }
+      .wrap { display: grid; grid-template-columns: minmax(280px, 400px) 1fr; gap: 16px; }
+      @media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } }
+      .panel { background: #fff; border: 1px solid var(--bd); border-radius: 14px; overflow: hidden; }
+      .tools { display: flex; gap: 8px; padding: 12px; border-bottom: 1px solid var(--bd); flex-wrap: wrap; align-items: center; }
+      .tools input { flex: 1; min-width: 140px; padding: 8px 12px; border: 1px solid var(--bd); border-radius: 99px; font: inherit; }
+      #list { max-height: 72vh; overflow-y: auto; }
+      .item { padding: 12px 14px; border-bottom: 1px solid var(--bd); cursor: pointer; }
+      .item:hover, .item.sel { background: var(--bg2); }
+      .item b { font-size: .8rem; color: var(--mu); font-weight: 500; }
+      .item p { margin: 2px 0 0; font-size: .88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .tag { display: inline-block; font-size: .7rem; background: var(--bg2); color: var(--pk); border-radius: 99px; padding: 1px 8px; margin-left: 4px; }
+      #view { padding: 16px; max-height: 78vh; overflow-y: auto; }
+      #view .meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; color: var(--mu); font-size: .85rem; }
+      .m { max-width: 80%; padding: 9px 12px; border-radius: 14px; margin: 6px 0; white-space: pre-wrap; word-wrap: break-word; font-size: .9rem; }
+      .m small { display: block; opacity: .65; font-size: .7rem; margin-top: 4px; }
+      .u { margin-left: auto; background: var(--pk); color: #fff; border-bottom-right-radius: 4px; }
+      .a { background: var(--bg2); border: 1px solid var(--bd); border-bottom-left-radius: 4px; }
+      .file { background: rgba(255,255,255,.2); border-radius: 8px; padding: 4px 8px; font-size: .8rem; margin-bottom: 6px; }
+      details.ft { font-size: .78rem; margin-top: 6px; }
+      .empty { padding: 30px; text-align: center; color: var(--mu); }
+      .stats { color: #fff; font-size: .85rem; opacity: .9; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="img/logo.jpg" alt="" />
+      <h1>Conversaciones del chatbot</h1>
+      <span class="stats" id="stats"></span>
+      <button type="button" id="out" hidden>Salir</button>
+    </header>
+    <main>
+      <form id="login">
+        <h2 style="margin: 0; color: var(--pk)">Acceso privado</h2>
+        <input type="password" id="pw" placeholder="Contraseña" autocomplete="current-password" required />
+        <button type="submit">Entrar</button>
+        <p class="err" id="lerr" role="alert"></p>
+      </form>
+
+      <div class="wrap" id="app" hidden>
+        <div class="panel">
+          <div class="tools">
+            <input type="search" id="q" placeholder="Buscar en conversaciones…" />
+            <button type="button" class="o" id="reload" title="Actualizar">↻</button>
+          </div>
+          <div class="tools">
+            <button type="button" class="o" id="dljson">Descargar JSON</button>
+            <button type="button" class="o" id="dlcsv">Descargar CSV (Excel)</button>
+          </div>
+          <div id="list"></div>
+        </div>
+        <div class="panel"><div id="view"><div class="empty">Selecciona una conversación</div></div></div>
+      </div>
+    </main>
+
+    <script>
+      const $ = s => document.querySelector(s);
+      let KEY = sessionStorage.getItem('nh-admin') || '';
+      let ITEMS = [];
+      let FULL = null; // conversaciones completas (para buscar y exportar)
+
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const fmt = d => (d ? new Date(d).toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' }) : '-');
+
+      async function api(path, opts = {}) {
+        const r = await fetch('/api/chats' + path, { ...opts, headers: { 'x-admin-key': KEY } });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw Object.assign(new Error(j.error || 'Error ' + r.status), { status: r.status });
+        return j;
+      }
+
+      async function loadAll() {
+        $('#list').innerHTML = '<div class="empty">Cargando…</div>';
+        const j = await api('?full=1');
+        FULL = j.items.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+        ITEMS = FULL.map(c => {
+          const first = c.messages.find(m => m.role === 'user') || {};
+          return { id: c.id, startedAt: c.startedAt, updatedAt: c.updatedAt, count: c.count,
+            files: c.messages.filter(m => m.file).length,
+            first: (first.file ? '📄 ' + first.file + ' ' : '') + (first.text || '') };
+        });
+        const msgs = FULL.reduce((n, c) => n + c.count, 0);
+        $('#stats').textContent = `${FULL.length} conversaciones · ${msgs} mensajes`;
+        renderList();
+      }
+
+      function renderList() {
+        const q = $('#q').value.toLowerCase().trim();
+        const ids = q ? new Set(FULL.filter(c => c.messages.some(m => (m.text + ' ' + (m.file || '')).toLowerCase().includes(q))).map(c => c.id)) : null;
+        const rows = ITEMS.filter(i => !ids || ids.has(i.id));
+        $('#list').innerHTML = rows.length ? rows.map(i => `
+          <div class="item" data-id="${esc(i.id)}">
+            <b>${fmt(i.updatedAt)} · ${i.count} mensajes${i.files ? `<span class="tag">📄 ${i.files} PDF</span>` : ''}</b>
+            <p>${esc(i.first)}</p>
+          </div>`).join('') : '<div class="empty">No hay conversaciones' + (q ? ' con ese texto' : ' todavía') + '</div>';
+      }
+
+      function show(id) {
+        document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.id === id));
+        const c = FULL.find(x => x.id === id);
+        if (!c) return;
+        $('#view').innerHTML = `
+          <div class="meta"><span>Inicio: ${fmt(c.startedAt)} · Última actividad: ${fmt(c.updatedAt)}<br>Id: ${esc(c.id)}</span>
+          <button type="button" class="o" id="del">Eliminar</button></div>
+          ${c.messages.map(m => `
+            <div class="m ${m.role === 'user' ? 'u' : 'a'}">
+              ${m.file ? `<div class="file">📄 ${esc(m.file)}</div>` : ''}${esc(m.text)}
+              ${m.fileText ? `<details class="ft"><summary>Contenido del PDF</summary>${esc(m.fileText)}</details>` : ''}
+              <small>${m.role === 'user' ? 'Visitante' : 'Nutri' + (m.mode === 'ia' ? ' (IA)' : m.mode === 'local' ? ' (respuesta local)' : '')} · ${fmt(m.at)}</small>
+            </div>`).join('')}`;
+        $('#del').onclick = async () => {
+          if (!confirm('¿Eliminar esta conversación? No se puede deshacer.')) return;
+          try { await api('?id=' + encodeURIComponent(id), { method: 'DELETE' }); await loadAll();
+            $('#view').innerHTML = '<div class="empty">Conversación eliminada</div>'; } catch (e) { alert(e.message); }
+        };
+      }
+
+      function download(name, text, type) {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([text], { type }));
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+      const stamp = () => new Date().toISOString().slice(0, 10);
+      $('#dljson').onclick = () => download(`nutrihouse-chats-${stamp()}.json`, JSON.stringify(FULL, null, 2), 'application/json');
+      $('#dlcsv').onclick = () => {
+        const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+        const rows = [['conversacion', 'fecha', 'quien', 'mensaje', 'pdf', 'modo']];
+        FULL.forEach(c => c.messages.forEach(m => rows.push([c.id, m.at || c.updatedAt, m.role === 'user' ? 'Visitante' : 'Nutri', m.text, m.file || '', m.mode || ''])));
+        download(`nutrihouse-chats-${stamp()}.csv`, '﻿' + rows.map(r => r.map(q).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
+      };
+
+      $('#list').onclick = e => { const it = e.target.closest('.item'); if (it) show(it.dataset.id); };
+      $('#q').oninput = renderList;
+      $('#reload').onclick = () => loadAll().catch(e => alert(e.message));
+      $('#out').onclick = () => { sessionStorage.removeItem('nh-admin'); location.reload(); };
+
+      async function enter() {
+        try {
+          await loadAll();
+          sessionStorage.setItem('nh-admin', KEY);
+          $('#login').hidden = true; $('#app').hidden = false; $('#out').hidden = false;
+        } catch (e) {
+          $('#lerr').textContent = e.message;
+          sessionStorage.removeItem('nh-admin');
+        }
+      }
+      $('#login').onsubmit = e => { e.preventDefault(); KEY = $('#pw').value; $('#lerr').textContent = ''; enter(); };
+      if (KEY) enter();
+    </script>
+  </body>
+</html>
