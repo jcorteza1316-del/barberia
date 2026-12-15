@@ -127,11 +127,15 @@
           <button type="button" class="o" id="del">Eliminar</button></div>
           ${c.messages.map(m => `
             <div class="m ${m.role === 'user' ? 'u' : 'a'}">
-              ${m.file ? `<div class="file">📄 ${esc(m.file)} ${m.filePath ? `<button type="button" class="dlpdf" data-path="${esc(m.filePath)}" data-name="${esc(m.file)}">Descargar PDF</button>` : '<em>(archivo no guardado: enviado antes de activar la descarga)</em>'}</div>` : ''}${esc(m.text)}
+              ${m.file ? `<div class="file">📄 ${esc(m.file)} ${m.filePath ? `<button type="button" class="dlpdf" data-path="${esc(m.filePath)}" data-name="${esc(m.file)}">Descargar PDF</button>` : (m.fileText ? `<button type="button" class="rebuild" data-name="${esc(m.file)}" data-at="${esc(m.at || '')}">Descargar copia (texto)</button><em>original no guardado: se envió antes de activar la descarga</em>` : '<em>(archivo no guardado)</em>')}</div>` : ''}${esc(m.text)}
               ${m.fileText ? `<details class="ft"><summary>Contenido del PDF</summary>${esc(m.fileText)}</details>` : ''}
               <small>${m.role === 'user' ? 'Visitante' : 'Nutri' + (m.mode === 'ia' ? ' (IA)' : m.mode === 'local' ? ' (respuesta local)' : '')} · ${fmt(m.at)}</small>
             </div>`).join('')}`;
         $('#view').querySelectorAll('.dlpdf').forEach(b => (b.onclick = () => downloadPdf(b)));
+        $('#view').querySelectorAll('.rebuild').forEach((b, i) => {
+          const m = c.messages.filter(x => x.file && !x.filePath && x.fileText)[i];
+          b.onclick = () => rebuildPdf(b, m);
+        });
         $('#del').onclick = async () => {
           if (!confirm('¿Eliminar esta conversación? No se puede deshacer.')) return;
           try { await api('?id=' + encodeURIComponent(id), { method: 'DELETE' }); await loadAll();
@@ -147,11 +151,39 @@
           if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'Error ' + r.status);
           const a = document.createElement('a');
           a.href = URL.createObjectURL(await r.blob());
-          a.download = /.pdf$/i.test(btn.dataset.name) ? btn.dataset.name : btn.dataset.name + '.pdf';
+          a.download = /\.pdf$/i.test(btn.dataset.name) ? btn.dataset.name : btn.dataset.name + '.pdf';
           a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 2000);
         } catch (e) { alert('No se pudo descargar: ' + e.message); }
         btn.textContent = old; btn.disabled = false;
+      }
+
+      // Recrea un PDF a partir del texto guardado (para adjuntos enviados antes de guardar el archivo original)
+      let jspdfReady;
+      const loadJsPDF = () => jspdfReady ||= new Promise((ok, ko) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+        sc.onload = () => ok(window.jspdf.jsPDF); sc.onerror = () => { jspdfReady = null; ko(new Error('no se pudo cargar el generador de PDF')); };
+        document.head.appendChild(sc);
+      });
+      async function rebuildPdf(btn, m) {
+        try {
+          const JsPDF = await loadJsPDF();
+          const d = new JsPDF({ unit: 'mm', format: 'a4' });
+          d.setFillColor(220, 11, 84); d.rect(0, 0, 210, 22, 'F');
+          d.setTextColor(255, 255, 255); d.setFont('helvetica', 'bold'); d.setFontSize(14);
+          d.text('Copia reconstruida del PDF adjunto', 18, 14);
+          d.setTextColor(107, 87, 96); d.setFont('helvetica', 'normal'); d.setFontSize(9);
+          d.text('Archivo original: ' + m.file + '   ·   Enviado: ' + fmt(m.at), 18, 30);
+          d.text('Contiene el texto que se leyó del PDF; el diseño original no se conserva.', 18, 35);
+          d.setTextColor(40, 30, 36); d.setFontSize(11);
+          let y = 46;
+          m.fileText.split('\n').forEach(line => d.splitTextToSize(line, 174).forEach(l => {
+            if (y > 280) { d.addPage(); y = 20; }
+            d.text(l, 18, y); y += 6.5;
+          }));
+          d.save(m.file.replace(/\.pdf$/i, '') + ' (copia).pdf');
+        } catch (e) { alert(e.message); }
       }
 
       function download(name, text, type) {
