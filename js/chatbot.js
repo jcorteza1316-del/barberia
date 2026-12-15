@@ -222,7 +222,7 @@
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-label', 'Chat de Nutrihouse');
   box.innerHTML = `
-    <header><img src="img/logo.jpg" alt=""><div><b>Nutri · Asistente</b><small id="nbot-st">Nutrihouse · en línea</small></div><button type="button" aria-label="Cerrar chat">×</button></header>
+    <header><img src="img/logo.jpg" alt=""><div><b>Nutri · Asistente</b><small>Nutrihouse · en línea</small></div><button type="button" aria-label="Cerrar chat">×</button></header>
     <div id="nbot-log" aria-live="polite"></div>
     <div id="nbot-q"></div>
     <div id="nbot-att"><span></span><button type="button" aria-label="Quitar adjunto">×</button></div>
@@ -317,11 +317,9 @@
       if (!r.ok) throw new Error(r.status + ' ' + (j.error || ''));
       reply = j.reply;
     } catch (e) {
-      console.warn('[Nutri] IA no disponible, se usa modo básico:', e.message);
+      console.warn('[Nutri] respuesta alternativa:', e.message);
       reply = null;
     }
-    const st = box.querySelector('#nbot-st');
-    if (st) st.textContent = reply ? 'Nutrihouse · IA activa' : 'Nutrihouse · modo básico';
     const mode = reply ? 'ia' : 'local';
     if (!reply) reply = file ? analyzeLocal(file.text) : localReply(text);
     typing.remove();
