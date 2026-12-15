@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Nutrihouse · Consultorio nutricional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Principal">
+        <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="" width="30" height="30" />Nutrihouse</a>
+        <button class="mb" id="mb" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nl">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="links" id="nl">
+          <a class="l" href="#nosotros">Nosotros</a><a class="l" href="#nutricion">Nutrición</a
+          ><a class="l" href="#alimentos">Alimentos</a><a class="l" href="#recetas">Recetas</a
+          ><a class="l" href="#calculadoras">Calculadoras</a><a class="l" href="#plan">Plan alimenticio</a
+          ><a class="l" href="#herramientas">Mi seguimiento</a><a class="l" href="#blog">Blog</a
+          ><a class="btn" href="#contacto" style="padding: 7px 16px">Pedir cita</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero" id="inicio">
+        <div class="w">
+          <div>
+            <h1>Aprende a comer mejor con un plan hecho para ti</h1>
+            <p>
+              Evaluamos tu caso, diseñamos tu plan, te enseñamos a comer mejor y te acompañamos en todo el proceso.
+              Consultas presenciales en Santa Victoria y virtuales desde donde estés.
+            </p>
+            <p>
+              <a class="btn" href="#contacto">Pedir mi primera cita</a>
+              <a class="btn o" href="#calculadoras">Calcular mi IMC</a>
+            </p>
+          </div>
+          <img
+            src="img/logo.jpg"
+            alt="Logo Nutrihouse"
+            style="width: 100%; max-width: 260px; border-radius: 50%; background: #fff; justify-self: center"
+          />
+        </div>
+      </div>
+
+      <section id="nosotros">
+        <div class="w">
+          <h2>Nosotros</h2>
+          <div class="hs" id="hs" tabindex="0" role="region" aria-label="Nosotros. Desliza a la derecha para ver más">
+            <div class="pn">
+              <div class="grid">
+                <div class="card">
+                  <img
+                    src="img/nosotros-quienes-somos.jpg"
+                    alt="Mg. Karina Sobrino en Nutrihouse"
+                    loading="lazy"
+                    style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 10px"
+                  />
+                  <h3>¿Quiénes somos?</h3>
+                  <p>
+                    Somos una empresa especializada en consultorías nutricionales en las áreas clínica, deportiva, salud
+                    pública, educación nutricional y gestión de servicios de alimentación, promoviendo hábitos
+                    saludables.
+                  </p>
+                </div>
+                <div class="card">
+                  <img
+                    src="img/nosotros-vision.jpg"
+                    alt="Visión de Nutrihouse"
+                    loading="lazy"
+                    style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 10px"
+                  />
+                  <h3>Visión</h3>
+                  <p>
+                    Ser una empresa líder reconocida por promover hábitos nutricionales saludables a nivel individual y
+                    colectivo en el ámbito local, regional, nacional e internacional.
+                  </p>
+                </div>
+                <div class="card">
+                  <img
+                    src="img/nosotros-mision.jpg"
+                    alt="Misión de Nutrihouse"
+                    loading="lazy"
+                    style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 10px"
+                  />
+                  <h3>Misión</h3>
+                  <p>
+                    Mejorar la alimentación y nutrición individual y colectiva mediante servicios especializados,
+                    educación y alianzas estratégicas que fomenten estilos de vida saludables.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="pn">
+              <div class="grid">
+                <div class="card">
+                  <h3>Evaluamos tu caso</h3>
+                  <p>Revisamos tus hábitos, antecedentes y objetivos antes de proponerte nada.</p>
+                </div>
+                <div class="card">
+                  <h3>Diseñamos tu plan</h3>
+                  <p>
+                    Nada de dietas genéricas: tu menú se adapta a tu vida, tu trabajo y tu cultura, incluida la comida
+                    peruana.
+                  </p>
+                </div>
+                <div class="card">
+                  <h3>Te enseñamos</h3>
+                  <p>Sesiones educativas para que entiendas qué comer y por qué, también en casa y en la oficina.</p>
+                </div>
+                <div class="card">
+                  <h3>Te acompañamos</h3>
+                  <p>Seguimiento durante todo el proceso, en consulta o por WhatsApp.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hn">
+            <span id="hl" aria-live="polite">1 / 2</span><button type="button" id="hp" aria-label="Anterior">‹</button
+            ><button type="button" id="hx" aria-label="Siguiente">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="nutricion">
+        <div class="w">
+          <div
+            class="hs"
+            id="hs2"
+            tabindex="0"
+            role="region"
+            aria-label="Atención e información nutricional. Desliza a la derecha para ver más"
+          >
+            <div class="pn">
+              <h2>Atención personalizada y especializada de calidad</h2>
+              <div class="grid">
+                <div class="card">
+                  <h3>Nutrición para obesidad y sobrepeso</h3>
+                  <p>
+                    Entre las causas más comunes está el desbalance entre la cantidad de calorías ingeridas y las
+                    gastadas. En Nutrihouse te ayudamos a lograr tu peso ideal.
+                  </p>
+                </div>
+                <div class="card">
+                  <h3>Nutrición para niños</h3>
+                  <p>
+                    Muchos padres tienen dudas sobre las necesidades nutricionales de sus hijos, esto dependerá de su
+                    edad, peso, nivel de actividad física y sexo. Te orientamos la nutrición de tus hijos en todas sus
+                    etapas.
+                  </p>
+                </div>
+                <div class="card">
+                  <h3>Nutrición para maternidad y fertilidad</h3>
+                  <p>
+                    Una nutrición saludable permite al cuerpo prepararse para recibir a un nuevo ser. En Nutrihouse
+                    asesoramos todas las etapas de tu embarazo.
+                  </p>
+                </div>
+                <div class="card">
+                  <h3>Nutrición para personas con diabetes</h3>
+                  <p>
+                    La dieta de un diabético influye directamente en su calidad de vida. En Nutrihouse te asesoramos
+                    para que logres un estilo de vida más saludable.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="alimentos">
+        <div class="w">
+          <h2>Catálogo de alimentos</h2>
+          <p>
+            Busca un alimento y calcula sus calorías y macros según la porción. Valores aproximados por 100 g, alimento
+            cocido o crudo según corresponda.
+          </p>
+          <div class="row">
+            <div>
+              <label for="fq">Buscar alimento</label
+              ><input id="fq" type="search" placeholder="Ej. quinua, palta, pollo" />
+            </div>
+            <div><label for="fg">Porción (g)</label><input id="fg" type="number" value="100" min="1" /></div>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Alimento</th>
+                  <th>Kcal</th>
+                  <th>Proteína</th>
+                  <th>Carbohidratos</th>
+                  <th>Grasas</th>
+                </tr>
+              </thead>
+              <tbody id="ft"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="recetas">
+        <div class="w">
+          <h2>Recetas saludables</h2>
+          <div class="tabs" id="rt" role="group" aria-label="Tipo de comida"></div>
+          <label for="ri">Filtrar por ingrediente</label
+          ><input
+            id="ri"
+            type="search"
+            placeholder="Ej. quinua, pescado, camote"
+            style="max-width: 360px; margin-bottom: 16px"
+          />
+          <div id="rl"></div>
+        </div>
+      </section>
+
+      <section id="calculadoras">
+        <div class="w">
+          <h2>Calculadoras</h2>
+          <p>Son una guía general. Tu nutricionista ajusta los valores a tu caso.</p>
+          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))">
+            <div class="card">
+              <h3>IMC</h3>
+              <div class="row">
+                <div><label for="p1">Peso (kg)</label><input id="p1" type="number" /></div>
+                <div><label for="a1">Talla (cm)</label><input id="a1" type="number" /></div>
+              </div>
+              <div class="res" id="r1" aria-live="polite"></div>
+            </div>
+            <div class="card" style="grid-column: span 2; min-width: 0">
+              <h3>Calorías y macronutrientes diarios</h3>
+              <div class="row">
+                <div>
+                  <label for="sx">Sexo</label
+                  ><select id="sx">
+                    <option value="m">Mujer</option>
+                    <option value="h">Hombre</option>
+                  </select>
+                </div>
+                <div><label for="ed">Edad</label><input id="ed" type="number" /></div>
+              </div>
+              <div class="row">
+                <div><label for="p2">Peso (kg)</label><input id="p2" type="number" /></div>
+                <div><label for="a2">Talla (cm)</label><input id="a2" type="number" /></div>
+              </div>
+              <div class="row">
+                <div>
+                  <label for="ac">Actividad</label
+                  ><select id="ac">
+                    <option value="1.2">Sedentaria</option>
+                    <option value="1.375" selected>Ligera (1–3 días/sem)</option>
+                    <option value="1.55">Moderada (3–5 días/sem)</option>
+                    <option value="1.725">Alta (6–7 días/sem)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="ob">Objetivo</label
+                  ><select id="ob">
+                    <option value="-0.15">Bajar peso</option>
+                    <option value="0" selected>Mantener</option>
+                    <option value="0.12">Ganar masa</option>
+                  </select>
+                </div>
+              </div>
+              <div class="res" id="r2" aria-live="polite"></div>
+            </div>
+          </div>
+          <p style="margin: 16px 0 0">
+            <button type="button" class="btn g" id="cdl">Descargar</button>
+            <span style="font-size: 0.85rem; color: var(--mu)"
+              >Guarda tus resultados de IMC, calorías y macronutrientes.</span
+            >
+          </p>
+        </div>
+      </section>
+
+      <section id="plan">
+        <div class="w">
+          <h2>Planes de alimentación</h2>
+          <p>Ejemplo de menú semanal con cocina peruana. Elige tu objetivo para ver la recomendación.</p>
+          <div class="tabs" id="gt" role="group" aria-label="Objetivo"></div>
+          <div id="gnote" class="res" style="margin: 0 0 16px"></div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Día</th>
+                  <th>Desayuno</th>
+                  <th>Almuerzo</th>
+                  <th>Cena</th>
+                </tr>
+              </thead>
+              <tbody id="pt"></tbody>
+            </table>
+          </div>
+          <p style="margin-top: 14px"><a class="btn g" href="#contacto">Quiero un plan personalizado</a></p>
+        </div>
+      </section>
+
+      <section id="herramientas">
+        <div class="w">
+          <h2>Mi seguimiento</h2>
+          <p>
+            Estos datos se guardan solo en tu navegador. Para un historial en tu cuenta con tu nutricionista,
+            escríbenos.
+          </p>
+          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))">
+            <div class="card">
+              <h3>Perfil y peso</h3>
+              <label for="pn">Nombre</label><input id="pn" placeholder="Tu nombre" />
+              <div class="row">
+                <div><label for="pw">Peso de hoy (kg)</label><input id="pw" type="number" step="0.1" /></div>
+                <div><label for="pm">Meta (kg)</label><input id="pm" type="number" step="0.1" /></div>
+              </div>
+              <p style="margin-top: 12px">
+                <button class="btn" id="pb">Guardar peso</button>
+                <button type="button" class="btn o" id="pr">Reiniciar</button>
+              </p>
+              <div id="pg"></div>
+            </div>
+            <div class="card">
+              <h3>Agua</h3>
+              <div class="big" id="wc">0 / 8</div>
+              <p>vasos hoy</p>
+              <button class="btn g" id="wa">+1 vaso</button> <button class="btn o" id="wr">Reiniciar</button>
+              <label for="wi">Recordarme cada</label
+              ><select id="wi">
+                <option value="0">No recordar</option>
+                <option value="30">30 min</option>
+                <option value="60">60 min</option>
+                <option value="90">90 min</option>
+              </select>
+              <p style="font-size: 0.8rem; color: var(--mu); margin-top: 6px">
+                El recordatorio funciona mientras esta página esté abierta.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Lista de compras saludables</h3>
+              <div style="display: flex; gap: 6px">
+                <input id="si" placeholder="Agregar producto" /><button class="btn" id="sb" aria-label="Agregar">
+                  +
+                </button>
+              </div>
+              <div id="sl"></div>
+              <button class="tab" id="sd" style="margin-top: 10px">Cargar sugerencias</button>
+              <button class="tab" id="sr" type="button" style="margin-top: 10px">Reiniciar</button>
+            </div>
+          </div>
+          <p style="margin-top: 20px">
+            <button type="button" class="btn" id="dl">Descargar</button>
+            <span style="font-size: 0.85rem; color: var(--mu)"
+              >Guarda tu perfil, peso, agua y lista de compras en un archivo PDF.</span
+            >
+          </p>
+        </div>
+      </section>
+
+      <section id="blog">
+        <div class="w">
+          <h2>Blog de nutrición</h2>
+          <p>Consejos de alimentación, hábitos saludables y novedades de Nutrihouse.</p>
+          <div class="grid posts">
+            <article class="card post">
+              <img
+                src="img/blog-que-es-la-mentalidad-dieta.jpg"
+                alt="¿Qué es la mentalidad dieta?"
+                loading="lazy"
+                data-z
+              />
+              <h3>¿Qué es la mentalidad dieta?</h3>
+              <p>
+                Es ver la comida como premio o castigo y vivir entre “me porto bien” y “me porto mal”. Ese vaivén genera
+                culpa y abandono. Un plan personalizado cambia las prohibiciones por porciones, horarios y elecciones
+                que sí puedes sostener.
+              </p>
+            </article>
+            <article class="card post">
+              <img
+                src="img/blog-entre-un-arroz-con-pato.jpg"
+                alt="Entre un arroz con pato y un cevichito…"
+                loading="lazy"
+                data-z
+              />
+              <h3>Entre un arroz con pato y un cevichito…</h3>
+              <p>
+                Ningún plato es enemigo por sí solo. Importan la frecuencia, la porción y lo que lo acompaña. Sirve
+                primero la ensalada, comparte el plato fuerte o ajusta la comida siguiente. Con tu plan sabrás cuánto
+                margen tienes.
+              </p>
+            </article>
+            <article class="card post">
+              <img
+                src="img/blog-hasta-una-tortilla-de-raya.jpg"
+                alt="Hasta una tortilla de raya entra sin pecado"
+                loading="lazy"
+                data-z
+              />
+              <h3>Hasta una tortilla de raya entra sin pecado</h3>
+              <p>
+                Con un plan 100 % personalizado, los platos de siempre tienen lugar. Aprendes a combinarlos y a medir
+                porciones, sin renunciar a la comida que disfrutas.
+              </p>
+            </article>
+            <article class="card post">
+              <img
+                src="img/blog-las-dietas-de-internet-no.jpg"
+                alt="Las dietas de internet no te funcionan"
+                loading="lazy"
+                data-z
+              />
+              <h3>Las dietas de internet no te funcionan</h3>
+              <p>
+                Porque no fueron hechas para ti. Tu edad, tu salud, tus horarios y tus gustos cambian lo que necesitas.
+                En Nutrihouse educamos con un plan personalizado de equilibrio y nutrición.
+              </p>
+            </article>
+            <article class="card post">
+              <img
+                src="img/blog-tu-dieta-no-funciono-porque.jpg"
+                alt="Tu dieta no funcionó porque nunca fue tuya"
+                loading="lazy"
+                data-z
+              />
+              <h3>Tu dieta no funcionó porque nunca fue tuya</h3>
+              <p>
+                Una dieta copiada no considera tu historia ni tu rutina. Por eso empezamos evaluando tu caso y diseñando
+                un plan para ti.
+              </p>
+            </article>
+            <article class="card post">
+              <img
+                src="img/blog-tu-cuerpo-lleva-tiempo-hablandote.jpg"
+                alt="Tu cuerpo lleva tiempo hablándote"
+                loading="lazy"
+                data-z
+              />
+              <h3>Tu cuerpo lleva tiempo hablándote</h3>
+              <p>
+                Cansancio, hambre a deshoras, digestión pesada: son señales. Agenda tu primera consulta y empecemos a
+                cuidar tu salud desde la raíz.
+              </p>
+            </article>
+            <article class="card post">
+              <img
+                src="img/blog-comer-no-deberia-darte-culpa.jpg"
+                alt="Comer no debería darte culpa, debería darte vida"
+                loading="lazy"
+                data-z
+              />
+              <h3>Comer no debería darte culpa, debería darte vida</h3>
+              <p>
+                Una buena relación con la comida se aprende. Te enseñamos a comer mejor para que comer vuelva a ser un
+                placer y no una preocupación.
+              </p>
+            </article>
+            <article class="card post">
+              <img src="img/blog-te-cuidas-y-no-ves.jpg" alt="¿Te cuidas y no ves resultados?" loading="lazy" data-z />
+              <h3>¿Te cuidas y no ves resultados?</h3>
+              <p>
+                Con frecuencia falta ajustar la alimentación a tu actividad y a tu cuerpo. Una evaluación nutricional te
+                dice qué cambiar y qué mantener.
+              </p>
+            </article>
+            <article class="card post">
+              <img
+                src="img/blog-bienestar-salud-y-alimentacion-saludable.jpg"
+                alt="Bienestar, salud y alimentación saludable"
+                loading="lazy"
+                data-z
+              />
+              <h3>Bienestar, salud y alimentación saludable</h3>
+              <p>
+                Mejoramos tus hábitos con sesiones educativas y metodologías innovadoras. Lleva fruta o frutos secos a
+                la oficina, prepara tu almuerzo con la mitad del plato en verduras y toma agua con regularidad.
+              </p>
+            </article>
+            <article class="card post">
+              <img
+                src="img/blog-no-hacemos-dietas-genericas.jpg"
+                alt="No hacemos dietas genéricas"
+                loading="lazy"
+                data-z
+              />
+              <h3>No hacemos dietas genéricas</h3>
+              <p>
+                Evaluamos tu caso, diseñamos un plan para ti, te enseñamos a comer mejor y te acompañamos en todo el
+                proceso.
+              </p>
+            </article>
+            <article class="card post">
+              <img
+                src="img/blog-paquete-control-de-peso-total.jpg"
+                alt="Paquete control de peso total"
+                loading="lazy"
+                data-z
+              />
+              <h3>Paquete control de peso total</h3>
+              <p>
+                Te acompañamos con la alimentación adecuada para cada etapa de la vida, incluidos los adultos mayores.
+                Escríbenos por WhatsApp para conocer el paquete.
+              </p>
+            </article>
+            <article class="card post">
+              <img
+                src="img/blog-quien-te-dijo-que-comer.jpg"
+                alt="¿Quién te dijo que comer sano es sufrir?"
+                loading="lazy"
+                data-z
+              />
+              <h3>¿Quién te dijo que comer sano es sufrir?</h3>
+              <p>
+                Es un error creer que una alimentación saludable significa dejar de disfrutar tus comidas favoritas. En
+                Nutrihouse evaluamos tu salud, diseñamos un plan para ti y te enseñamos a alimentarte mejor.
+              </p>
+            </article>
+          </div>
+          <h3 style="margin-top: 40px">Novedades en video sobre NutriHouse</h3>
+          <p style="margin: 0 0 14px">Entérate de lo nuevo de NutriHouse con videos que inspiran y sorprenden.</p>
+          <div class="gal">
+            <figure>
+              <video
+                autoplay
+                muted
+                loop
+                controls
+                playsinline
+                preload="metadata"
+                style="width: 100%; border-radius: 12px; background: #000; aspect-ratio: 9/16; object-fit: cover"
+                src="videos/video-1.mp4"
+              ></video>
+            </figure>
+            <figure>
+              <video
+                autoplay
+                muted
+                loop
+                controls
+                playsinline
+                preload="metadata"
+                style="width: 100%; border-radius: 12px; background: #000; aspect-ratio: 9/16; object-fit: cover"
+                src="videos/video-2.mp4"
+              ></video>
+            </figure>
+            <figure>
+              <video
+                autoplay
+                muted
+                loop
+                controls
+                playsinline
+                preload="metadata"
+                style="width: 100%; border-radius: 12px; background: #000; aspect-ratio: 9/16; object-fit: cover"
+                src="videos/video-3.mp4"
+              ></video>
+            </figure>
+            <figure>
+              <video
+                autoplay
+                muted
+                loop
+                controls
+                playsinline
+                preload="metadata"
+                style="width: 100%; border-radius: 12px; background: #000; aspect-ratio: 9/16; object-fit: cover"
+                src="videos/video-4.mp4"
+              ></video>
+            </figure>
+          </div>
+          <h3 style="margin-top: 40px">Nutrihouse en la comunidad</h3>
+          <div class="gal">
+            <figure>
+              <img
+                src="img/comunidad-stand-ucv.jpg"
+                alt="Stand de Nutrihouse en la Universidad César Vallejo"
+                loading="lazy"
+                data-z
+              />
+              <figcaption>Stand de Nutrihouse en la Universidad César Vallejo</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="img/comunidad-taller-plato-saludable.jpg"
+                alt="Taller de alimentación consciente con el plato saludable"
+                loading="lazy"
+                data-z
+              />
+              <figcaption>Taller de alimentación consciente con el plato saludable</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="img/comunidad-premios-fiamma.jpg"
+                alt="Reconocimiento a la Mg. Karina Sobrino Ardiles en los Premios Fiamma"
+                loading="lazy"
+                data-z
+              />
+              <figcaption>Reconocimiento a la Mg. Karina Sobrino Ardiles en los Premios Fiamma</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="img/comunidad-miss-peru-lambayeque.jpg"
+                alt="Nutrihouse en Miss Perú Lambayeque"
+                loading="lazy"
+                data-z
+              />
+              <figcaption>Nutrihouse en Miss Perú Lambayeque</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <dialog id="zd"><img id="zi" alt="" /><button class="btn" id="zc">Cerrar</button></dialog>
+
+      <section id="contacto">
+        <div class="w">
+          <h2>Consultas y citas</h2>
+          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))">
+            <div>
+              <div class="qt">
+                <blockquote>
+                  Para nosotros, cada paciente que acude a Nutrihouse es un desafío que nos esfuerza a brindar nuestro
+                  mayor compromiso, profesionalismo y confianza para alcanzar sus metas.<span class="qc">”</span>
+                </blockquote>
+                <img
+                  src="img/contacto-karina-sobrino.webp"
+                  alt="Mg. Karina Sobrino Ardiles, nutricionista de Nutrihouse"
+                  loading="lazy"
+                />
+              </div>
+              <p>
+                Pide tu primera consulta, presencial, virtual o domicilio. Al enviar, se abrirá WhatsApp con tu mensaje
+                listo.
+              </p>
+              <p>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  style="vertical-align: -3px; margin-right: 4px"
+                >
+                  <path
+                    fill="#25D366"
+                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.27 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"
+                  /></svg
+                ><strong>WhatsApp:</strong> <a href="https://wa.me/51964856778">964 856 778</a><br /><svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  style="vertical-align: -2px; margin-right: 4px"
+                >
+                  <path
+                    fill="#DC0B54"
+                    d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"
+                  /></svg
+                ><strong>Dirección:</strong> Jacarandas 230, Dpto. 201, Santa Victoria<br />Av. Las Palmeras Mz. LL Lote
+                58, Urb. Santa María del Pinar, Piura<br /><svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  style="vertical-align: -2px; margin-right: 4px"
+                >
+                  <path
+                    fill="none"
+                    stroke="#DC0B54"
+                    stroke-width="2.2"
+                    d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z"
+                  />
+                  <circle cx="12" cy="12" r="4.2" fill="none" stroke="#DC0B54" stroke-width="2.2" />
+                  <circle cx="17.5" cy="6.5" r="1.3" fill="#DC0B54" /></svg
+                ><strong>Instagram:</strong>
+                <a
+                  href="https://www.instagram.com/nutrihouse.k/"
+                  target="_blank"
+                  rel="noopener"
+                  style="color: var(--pk); font-weight: 600"
+                  >@nutrihouse.k</a
+                ><br /><svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  style="vertical-align: -2px; margin-right: 4px"
+                >
+                  <path
+                    fill="#DC0B54"
+                    d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"
+                  /></svg
+                ><strong>Facebook:</strong>
+                <a
+                  href="https://www.facebook.com/NutrihousePeru.KarinaSobrino?locale=es_LA"
+                  target="_blank"
+                  rel="noopener"
+                  style="color: var(--pk); font-weight: 600"
+                  >NutrihousePeru.KarinaSobrino</a
+                >
+              </p>
+            </div>
+            <div class="card">
+              <div id="cf">
+                <label for="cn">Nombre</label><input id="cn" autocomplete="name" /><label for="ct">Teléfono</label
+                ><input id="ct" type="tel" autocomplete="tel" /><label for="cm">Modalidad</label
+                ><select id="cm">
+                  <option>Presencial</option>
+                  <option>Virtual</option>
+                  <option>Domicilio</option></select
+                ><label for="co">¿Cuál es tu objetivo?</label><textarea id="co" rows="3"></textarea>
+                <p style="margin-top: 12px"><button class="btn" id="cs">Enviar por WhatsApp</button></p>
+                <p id="ce" style="color: var(--pk); font-size: 0.85rem" role="alert"></p>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin-top: 20px">
+            <h3>SERVICIO DE ALIMENTACIÓN</h3>
+            <p>Asesoría para implementación de empresas alimentarias.</p>
+            <ul class="l">
+              <li>Atención de alimentación en concesionarios.</li>
+              <li>Delivery.</li>
+              <li>Pedidos.</li>
+              <li>Desayunos para ocasiones especiales.</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-top: 20px">
+            <h3>Ubicación</h3>
+            <div class="ubi">
+              <div>
+                <p style="margin: 0 0 6px">Jacarandas 230, Dpto. 201, Santa Victoria, Chiclayo</p>
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15847.614761908782!2d-79.85118425040449!3d-6.781574591446208!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x904cef25557fb5e1%3A0x342b0ead2ad745f8!2sJacarandas%20230%2C%20Chiclayo%2014001!5e0!3m2!1ses-419!2spe!4v1796788858374!5m2!1ses-419!2spe"
+                  width="400"
+                  height="300"
+                  style="border: 0; max-width: 100%; border-radius: 12px"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+              </div>
+              <div>
+                <p style="margin: 0 0 6px">Av. Las Palmeras Mz. LL Lote 58, Urb. Santa María del Pinar, Piura</p>
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d1986.7876172948365!2d-80.6377356826179!3d-5.171812697402755!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sAV.%20LAS%20PALMERAS%20MZ%20LL%20LOTE%2058%2C%20URB.%20SANTA%20MAR%C3%8DA%20DEL%20PINAR%2C%20PIURA%20!5e0!3m2!1ses-419!2spe!4v1796788778407!5m2!1ses-419!2spe"
+                  width="400"
+                  height="300"
+                  style="border: 0; max-width: 100%; border-radius: 12px"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="w">
+        <strong>Nutrihouse · Karina Sobrino E.I.R.L.</strong><br />Nutrición saludable en el hogar y la oficina.
+        <a href="https://wa.me/51964856778">964 856 778</a>
+        <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 12px">
+          La información de este sitio es educativa y no reemplaza una consulta con tu nutricionista.
+        </p>
+      </div>
+    </footer>
+    <a
+      href="https://wa.me/51964856778"
+      target="_blank"
+      rel="noopener"
+      aria-label="Escríbenos por WhatsApp"
+      title="Escríbenos por WhatsApp"
+      style="
+        position: fixed;
+        right: 18px;
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+        z-index: 40;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: #25d366;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+      ><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="#fff"
+          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.27 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"
+        /></svg
+    ></a>
+    <div id="toast" role="status"></div>
+
+    <script src="js/app.js" defer></script>
+    <script src="js/chatbot.js" defer></script>
+  </body>
+</html>

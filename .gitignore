@@ -1,7 +1,7 @@
+# Respaldo local del HTML original (6 MB), no se sube a GitHub/Vercel
+_original/
+
+# Archivos locales
+NUTRIHOUSE.rar
 node_modules/
-.next/
-out/
-.env
-.env.local
-*.tsbuildinfo
-next-env.d.ts
+.vercel
