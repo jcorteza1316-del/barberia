@@ -66,6 +66,13 @@
       const ps = d.querySelectorAll('p');
       push('Receta: ' + t, 'Ingredientes: ' + ing + '\nPreparación: ' + clean(ps[ps.length - 1]), 'Recetas saludables', 'receta preparar cocinar');
     });
+    // Lista completa del catálogo dentro del bloque "Catálogo de alimentos"
+    const cat = docs.find(x => /cat[aá]logo de alimentos/i.test(x.title));
+    const rows = [...document.querySelectorAll('#ft tr')].map(tr => [...tr.children].map(clean)).filter(c => c.length === 5);
+    if (cat && rows.length) {
+      cat.body = 'Valores aproximados por 100 g (kcal · proteína · carbohidratos · grasas):\n' + rows.map(c => `• ${c[0]}: ${c[1]} kcal · ${c[2]} g · ${c[3]} g · ${c[4]} g`).join('\n') + '\nEn la web puedes cambiar la porción para recalcular.';
+      cat.tok = new Set(tokens(cat.title + ' ' + cat.body + ' alimento alimentos calorias lista'));
+    }
     // Catálogo de alimentos (generado por app.js)
     document.querySelectorAll('#ft tr').forEach(tr => {
       const c = [...tr.children].map(clean);
@@ -94,14 +101,18 @@
     }
     return best && best.cover >= 0.5 && best.score >= 2 ? best : null;
   };
+  let lastDoc = null;
+  const FOLLOW = /^(y\s|dime|d[ií]melo|cu[aá]les|mu[eé]strame|lista|detalla|explica|m[aá]s|ampl[ií]a|por aqu[ií]|aqu[ií]|ok|s[ií]\b|cuentame|cu[eé]ntame)/i;
   const fmtDoc = ({ d }) => {
-    const body = d.body.length > 1100 ? d.body.slice(0, 1100).replace(/\s\S*$/, '') + '…' : d.body;
+    lastDoc = d;
+    const body = d.body.length > 1600 ? d.body.slice(0, 1600).replace(/\s\S*$/, '') + '…' : d.body;
     return `${d.title}\n${body}\n\n(Lo encuentras en la sección "${d.section}" de la web.)`;
   };
 
   const localReply = q => {
-    const t = q.toLowerCase();
+    const t = q.toLowerCase().trim();
     const found = searchPage(q);
+    if (lastDoc && FOLLOW.test(t) && (!found || found.score < 5)) return fmtDoc({ d: lastDoc });
     if (found && found.score >= 5) return fmtDoc(found); // coincidencia fuerte con la página
     const hit = KB.find(([re]) => re.test(t));
     if (hit) return hit[1];
@@ -211,7 +222,7 @@
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-label', 'Chat de Nutrihouse');
   box.innerHTML = `
-    <header><img src="img/logo.jpg" alt=""><div><b>Nutri · Asistente</b><small>Nutrihouse · en línea</small></div><button type="button" aria-label="Cerrar chat">×</button></header>
+    <header><img src="img/logo.jpg" alt=""><div><b>Nutri · Asistente</b><small id="nbot-st">Nutrihouse · en línea</small></div><button type="button" aria-label="Cerrar chat">×</button></header>
     <div id="nbot-log" aria-live="polite"></div>
     <div id="nbot-q"></div>
     <div id="nbot-att"><span></span><button type="button" aria-label="Quitar adjunto">×</button></div>
@@ -302,11 +313,15 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: payload, attachment: file ? { name: file.name, data: file.data } : undefined }),
       });
-      if (!r.ok) throw new Error(r.status);
-      reply = (await r.json()).reply;
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(r.status + ' ' + (j.error || ''));
+      reply = j.reply;
     } catch (e) {
+      console.warn('[Nutri] IA no disponible, se usa modo básico:', e.message);
       reply = null;
     }
+    const st = box.querySelector('#nbot-st');
+    if (st) st.textContent = reply ? 'Nutrihouse · IA activa' : 'Nutrihouse · modo básico';
     const mode = reply ? 'ia' : 'local';
     if (!reply) reply = file ? analyzeLocal(file.text) : localReply(text);
     typing.remove();

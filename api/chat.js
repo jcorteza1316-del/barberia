@@ -73,6 +73,29 @@ const client = process.env.ANTHROPIC_API_KEY ? new Anthropic() : null;
 const MAX_PDF_BYTES = 2 * 1024 * 1024;
 
 export default async function handler(req, res) {
+  // Diagnóstico: abrir /api/chat en el navegador (no muestra la clave).
+  // /api/chat?test=1 hace una llamada mínima a Claude y muestra el resultado.
+  if (req.method === 'GET') {
+    res.setHeader('Cache-Control', 'no-store');
+    const info = { iaConfigurada: !!client, modelo: 'claude-opus-5-5', entorno: process.env.VERCEL_ENV || 'local' };
+    if (client && req.query?.test === '1') {
+      try {
+        const r = await client.messages.create({
+          model: 'claude-opus-5-5',
+          max_tokens: 50,
+          output_config: { effort: 'low' },
+          messages: [{ role: 'user', content: 'Responde solo: OK' }],
+        });
+        info.prueba = 'correcta';
+        info.respuesta = r.content.filter(b => b.type === 'text').map(b => b.text).join('').slice(0, 40);
+      } catch (err) {
+        info.prueba = 'falló';
+        info.error = err instanceof Anthropic.APIError ? `${err.status || ''} ${err.error?.error?.type || err.name}: ${String(err.error?.error?.message || err.message).slice(0, 200)}` : String(err.message).slice(0, 200);
+      }
+    }
+    if (!client) info.ayuda = 'Falta ANTHROPIC_API_KEY en Vercel (Settings → Environment Variables, marcar Production) y luego hacer Redeploy.';
+    return res.status(200).json(info);
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Método no permitido' });
   if (!client) return res.status(503).json({ error: 'Chat IA no configurado' });
 
@@ -128,7 +151,7 @@ export default async function handler(req, res) {
     }
     if (err instanceof Anthropic.APIError) {
       console.error('Anthropic API error', err.status, err.message);
-      return res.status(502).json({ error: 'Error del servicio de IA' });
+      return res.status(502).json({ error: 'Error del servicio de IA (' + (err.status || 'red') + ')' });
     }
     console.error(err);
     return res.status(500).json({ error: 'Error interno' });
